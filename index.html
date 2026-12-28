@@ -4,26 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yusuf Zayed</title>
-<meta name="claude:search" content="A simple personal page listing project write-ups: heart cell segmentation work and an Apple Watch lifting form tracker.">
+<meta name="claude:search" content="A personal portfolio page listing project write-ups: heart cell segmentation work and an Apple Watch lifting form tracker. Editorial serif type on warm paper with large project links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#1a1a1a,#e6e6e6);--soft:light-dark(#5c5c5c,#a3a3a3);--link:light-dark(#0b57d0,#8ab4f8)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,'Times New Roman',serif}
-main{max-width:680px;margin:0 auto;padding:56px 20px}
-h1{font-size:32px;margin:0 0 4px}
-.meta{font:14px system-ui,sans-serif;color:var(--soft)}
-a{color:var(--link)}
-li{margin-bottom:14px}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0b0b0c);--ink:light-dark(#141414,#ededed);--soft:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e7e4dc,#232325);--acc:light-dark(#c2410c,#ff7a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 Newsreader,Georgia,serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.mono{font:12.5px 'Geist Mono',monospace;letter-spacing:.03em;text-transform:uppercase;color:var(--soft)}
+header{padding:120px 0 72px}
+h1{font-weight:400;font-size:clamp(52px,9vw,112px);line-height:.95;letter-spacing:-.035em;margin:18px 0 28px}
+h1 em{color:var(--acc)}
+.dek{font-size:clamp(20px,2.4vw,26px);color:var(--soft);max-width:28em;line-height:1.45}
+.links{display:flex;gap:22px;margin-top:32px;font:500 15px Geist,sans-serif}
+.links a{color:var(--ink);text-underline-offset:4px}
+.list{border-top:1px solid var(--ink);margin-bottom:120px}
+.list a{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.list b{display:block;font-weight:400;font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;line-height:1.1;transition:color .2s}
+.list p{margin:8px 0 0;color:var(--soft);font-size:18px;max-width:34em}
+.list a:hover b,.list a:focus-visible b{color:var(--acc)}
+.list .arr{font:400 26px Geist,sans-serif;color:var(--soft)}
+@media(max-width:620px){.list a{grid-template-columns:1fr}.list .arr{display:none}}
+footer{padding:0 0 48px;font:14px Geist,sans-serif;color:var(--soft)}
 </style>
 </head>
 <body>
-<main>
-<h1>Yusuf Zayed</h1>
-<p class="meta">CS + Economics, Washington University in St. Louis · <a href="https://www.linkedin.com/in/yusufzayed/">LinkedIn</a> · <a href="https://github.com/pharoah10">GitHub</a></p>
-<p>Some things I'm working on:</p>
-<ul>
-<li><a href="segmentation.html">Outlining heart cells</a>: a Python segmentation prototype I built in a biomedical engineering lab, and what I learned testing the lab's tool against my hand traces.</li>
-<li><a href="lift-form-tracker.html">Lift Form Tracker</a>: an Apple Watch app I'm building to catch ego reps at the gym.</li>
-</ul>
-</main>
+<div class="wrap">
+<header>
+<span class="mono">CS + Economics · Washington University in St. Louis</span>
+<h1>Yusuf Zayed <em>builds things</em> and checks if they're right.</h1>
+<p class="dek">Pre-med, working at the edge of engineering and medicine. Here's what I'm working on.</p>
+<div class="links"><a href="https://www.linkedin.com/in/yusufzayed/">LinkedIn</a><a href="https://github.com/pharoah10">GitHub</a></div>
+</header>
+<nav class="list" aria-label="Projects">
+<a href="segmentation.html"><span class="mono">01</span><span><b>Outlining heart cells</b><p>A Python segmentation prototype, and what I learned testing a lab's tool against my own hand traces.</p></span><span class="arr">→</span></a>
+<a href="lift-form-tracker.html"><span class="mono">02</span><span><b>Lift Form Tracker</b><p>An Apple Watch app I'm building to catch ego reps at the gym.</p></span><span class="arr">→</span></a>
+</nav>
+<footer>© 2026 Yusuf Zayed</footer>
+</div>
 </body>
 </html>

@@ -4,61 +4,141 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lift Form Tracker</title>
-<meta name="claude:search" content="A personal project write-up for an Apple Watch app being built to flag ego lifting, when form breaks down because the weight is too heavy. Plain single-column notes with one sketch of a wrist motion signal.">
+<meta name="claude:search" content="A personal project essay about building an Apple Watch app that flags ego lifting from wrist motion. Editorial serif page with an animated rep signal, the three signals it watches, how it will be tested, and a link to the waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#1a1a1a,#e6e6e6);--soft:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e3e3e3,#2e2e2e);--link:light-dark(#0b57d0,#8ab4f8)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,'Times New Roman',serif}
-main{max-width:680px;margin:0 auto;padding:48px 20px 80px}
-h1{font-size:32px;line-height:1.2;margin:0 0 6px}
-h2{font:600 19px/1.3 system-ui,-apple-system,sans-serif;margin:40px 0 8px}
-.meta{font:14px system-ui,sans-serif;color:var(--soft);margin-bottom:28px}
-a{color:var(--link)}
-ul{padding-left:22px}li{margin-bottom:6px}
-figure{margin:28px 0}figure svg{width:100%;height:auto;display:block;border:1px solid var(--line)}
-figcaption{font:13.5px system-ui,sans-serif;color:var(--soft);margin-top:6px}
-hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0b0b0c);--ink:light-dark(#141414,#ededed);--soft:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e7e4dc,#232325);--card:light-dark(#fff,#121214);--acc:light-dark(#4d7c0f,#c8ff3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.72 Newsreader,Georgia,serif;-webkit-font-smoothing:antialiased}
+.ui{font-family:Geist,-apple-system,system-ui,sans-serif}
+.mono{font:12.5px 'Geist Mono',ui-monospace,monospace;letter-spacing:.03em;color:var(--soft);text-transform:uppercase}
+a{color:inherit}
+.col{max-width:680px;margin:0 auto;padding:0 22px}
+.wide{max-width:1040px;margin:0 auto;padding:0 22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);font-size:14px}
+.top a{text-decoration:none;color:var(--soft)}.top a:hover{color:var(--ink)}
+header{padding:88px 0 48px}
+header h1{font-weight:400;font-size:clamp(42px,6.6vw,76px);line-height:1.02;letter-spacing:-.025em;margin:18px 0 26px}
+header h1 em{color:var(--acc)}
+.dek{font-size:clamp(20px,2.2vw,24px);color:var(--soft);line-height:1.5;max-width:30em}
+.byline{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+.byline div span{display:block}.byline b{font-weight:500}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
 </style>
 </head>
 <body>
-<main>
-<p class="meta"><a href="index.html">← Yusuf Zayed</a></p>
-<h1>Lift Form Tracker: catching ego reps with an Apple Watch</h1>
-<p class="meta">Personal project · building it now</p>
+<div class="wide ui top"><a href="index.html">← Yusuf Zayed</a><span class="mono">Project 02</span></div>
+<header class="col">
+<span class="mono">Personal project · Apple Watch</span>
+<h1>Catching the ego rep <em>from the wrist.</em></h1>
+<p class="dek">A watch app that notices when the weight has gotten too heavy for your form, and taps you before your wrists pay for it.</p>
+<div class="byline ui">
+<div><span class="mono">Status</span><b class="live">Building now</b></div>
+<div><span class="mono">Platform</span><b>watchOS</b></div>
+<div><span class="mono">Waitlist</span><b><a href="https://lift-form-tracker.vercel.app">lift-form-tracker.vercel.app</a></b></div>
+</div>
+</header>
 
-<p>I started lifting seriously over the summer. A couple of my friends kept complaining about sore wrists, and another friend's theory was that they were ego lifting: putting on more weight than they can actually control, so their form falls apart. That made me wonder if a watch could tell. Most people already wear one to the gym, and it's strapped right to the wrist.</p>
-
-<figure>
-<svg id="sig" viewBox="0 0 560 220" role="img" aria-label="Sketch of wrist motion: six even reps, then three shorter, uneven reps"></svg>
-<figcaption>Sketch of the idea, not recorded data. The first six reps are steady. The last three get shorter and shakier as the weight gets too heavy.</figcaption>
+<style>
+.fig{margin:0 auto 64px}
+.frame{border-radius:24px;background:#07090b;padding:clamp(18px,3vw,34px);box-shadow:0 30px 80px rgba(0,0,0,.2)}
+.frame svg{width:100%;height:auto;display:block}
+.legend{display:flex;justify-content:space-between;margin-top:14px;font:500 12.5px 'Geist Mono',monospace;color:#8b8b8b;text-transform:uppercase}
+.legend b{color:#ff6a45;font-weight:500}
+figcaption{font:14.5px/1.55 Geist,sans-serif;color:var(--soft);max-width:680px;margin:16px auto 0;padding:0 22px}
+</style>
+<figure class="wide fig">
+<div class="frame"><svg id="sig" viewBox="0 0 960 300" role="img" aria-label="Animated sketch of wrist motion: steady reps, then reps that shrink and shake and get flagged"></svg>
+<div class="legend"><span>Steady reps</span><b>Flagged: shorter, shakier</b></div></div>
+<figcaption>A sketch of the idea, not recorded data. Steady reps first, then the last three shrink and wobble as the weight wins.</figcaption>
 </figure>
 
-<h2>What I'm looking for in the data</h2>
+<style>
+article p{margin:0 0 26px}
+article h2{font:500 13px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:72px 0 16px}
+article h3{font-weight:400;font-size:clamp(28px,3.4vw,36px);line-height:1.15;letter-spacing:-.015em;margin:0 0 22px}
+.first::first-letter{float:left;font-size:4.2em;line-height:.85;padding:6px 10px 0 0;color:var(--acc)}
+.sig3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0}
+.sig3 div{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+.sig3 svg{display:block;margin-bottom:16px}
+.sig3 b{display:block;font:600 17px Geist,sans-serif;margin-bottom:6px}
+.sig3 p{margin:0;font-size:16.5px;line-height:1.55;color:var(--soft)}
+@media(max-width:720px){.sig3{grid-template-columns:1fr}}
+.flow{display:grid;gap:0;margin:28px 0;border-top:1px solid var(--line)}
+.flow div{display:grid;grid-template-columns:54px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line);font-size:18px}
+.flow span{font:500 13px 'Geist Mono',monospace;color:var(--soft);padding-top:5px}
+.flow b{font:600 17px Geist,sans-serif}
+blockquote{margin:56px 0;padding:0;font-size:clamp(28px,3.6vw,38px);line-height:1.25;letter-spacing:-.015em;font-style:italic}
+blockquote::before{content:"";display:block;width:44px;height:2px;background:var(--acc);margin-bottom:22px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin:48px 0;padding:28px;border-radius:22px;background:#07090b;color:#f2f2f2}
+.cta p{margin:0;font-size:22px;line-height:1.3}
+.cta a{font:600 15px Geist,sans-serif;color:#0a0f02;background:#c8ff3d;border-radius:999px;padding:13px 22px;text-decoration:none;white-space:nowrap}
+</style>
+<article class="col">
+<h2>Why</h2>
+<p class="first">I started lifting seriously over the summer. A couple of my friends kept complaining about sore wrists, and another friend's theory was that they were ego lifting: putting on more weight than they can actually control, so their form falls apart. That made me wonder if a watch could tell. Most people already wear one to the gym, and it's strapped right to the wrist.</p>
+
+<h2>The signals</h2>
+<h3>What I'm looking for in the data</h3>
 <p>The watch records wrist acceleration and rotation many times a second, so every rep shows up as a wave. My guess is that ego reps look different in three ways:</p>
-<ul>
-<li><strong>Shorter range.</strong> People cut the movement short when it's too heavy.</li>
-<li><strong>Messier tempo.</strong> Reps get jerky, or there are long stalls.</li>
-<li><strong>Wrist bending back</strong> under the load, which is probably where the soreness comes from.</li>
-</ul>
+<div class="sig3 ui">
+<div><svg width="96" height="40" viewBox="0 0 96 40" aria-hidden="true"><path d="M2 36Q14 2 26 36Q38 2 50 36Q60 20 70 36Q78 26 86 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><b>Shorter range</b><p>People cut the movement short when it's too heavy.</p></div>
+<div><svg width="96" height="40" viewBox="0 0 96 40" aria-hidden="true"><path d="M2 36Q8 4 16 36Q30 6 34 36Q40 10 60 36Q64 14 70 36Q80 8 94 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><b>Messier tempo</b><p>Reps get jerky, or there are long stalls.</p></div>
+<div><svg width="96" height="40" viewBox="0 0 96 40" aria-hidden="true"><path d="M14 34A28 28 0 0 1 62 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".3"/><path d="M14 34A28 28 0 0 1 34 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><b>Wrist bending back</b><p>Probably where the soreness comes from.</p></div>
+</div>
 
-<h2>How the check works</h2>
-<p>Your first few reps set your own baseline. After that, each rep gets compared to it, and if a rep drifts too far on two or more of the signals above, the app flags it and taps your wrist. Picking those limits is the part I'm working on right now.</p>
+<h2>The check</h2>
+<h3>How it decides</h3>
+<div class="flow ui">
+<div><span>01</span><p style="margin:0"><b>Baseline.</b> Your first few reps set your own normal.</p></div>
+<div><span>02</span><p style="margin:0"><b>Compare.</b> Each rep after that is measured against it.</p></div>
+<div><span>03</span><p style="margin:0"><b>Flag.</b> Drift too far on two or more signals and the app taps your wrist.</p></div>
+</div>
+<p>Picking those limits is the part I'm working on right now.</p>
 
-<h2>How I'll test it</h2>
-<p>Same idea as my lab work: compare it to ground truth. I'm going to record around 20 reps, label each one myself as clean or ego, and see how many the app gets right and how many it flags by mistake. I'll post the numbers here once I have them. Until then, none of this is a result yet.</p>
+<blockquote>Same idea as my lab work: compare it to ground truth.</blockquote>
+
+<h2>Testing</h2>
+<h3>How I'll know it works</h3>
+<p>I'm going to record around 20 reps, label each one myself as clean or ego, and see how many the app gets right and how many it flags by mistake. I'll post the numbers here once I have them. Until then, none of this is a result yet.</p>
 
 <h2>Later</h2>
 <p>If the ego check works, I want to add automatic rep counting, and eventually support for other trackers like Fitbit and WHOOP.</p>
 
-<hr>
-<p class="meta">Written by Yusuf Zayed, CS + Economics at WashU.</p>
-</main>
+<div class="cta ui"><p>Want to try it when it's ready?</p><a href="https://lift-form-tracker.vercel.app">Join the waitlist →</a></div>
+</article>
+
+<style>
+.end{margin:72px auto 0;border-top:1px solid var(--line);padding:32px 22px 64px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14.5px}
+.end a{text-decoration:none}
+.end a b{display:block;font:400 26px Newsreader,serif;letter-spacing:-.01em;margin-top:6px}
+.end a:hover b{color:var(--acc)}
+</style>
+<div class="wide end ui">
+<a href="segmentation.html"><span class="mono">← Previous project</span><b>Outlining heart cells</b></a>
+<span style="color:var(--soft);align-self:end">Written by Yusuf Zayed, CS + Economics at WashU.</span>
+</div>
+
 <script>
 {
-const svg=document.getElementById('sig'),mid=120;let d='',x=20;const reps=[];
-for(let k=0;k<9;k++){const ego=k>5,amp=ego?55-(k-6)*10:90,len=ego?44:56;reps.push([x,len,ego]);
-for(let t=0;t<=len;t+=2){const y=mid-Math.sin(Math.PI*t/len)*amp*(ego?1+Math.sin(t*.9)*.12:1);d+=(d?'L':'M')+(x+t)+','+y.toFixed(1)}x+=len+4}
-svg.innerHTML=`<rect width="560" height="220" fill="#f5f2ea"/><line x1="10" y1="${mid}" x2="550" y2="${mid}" stroke="#ccc" stroke-width="1.5"/><path d="${d}" fill="none" stroke="#1f1f1f" stroke-width="2.5"/>`+reps.filter(r=>r[2]).map(([a,l])=>`<rect x="${a-2}" y="22" width="${l+4}" height="${mid-18}" fill="none" stroke="#c9541b" stroke-width="2" stroke-dasharray="4 3"/>`).join('')+`<text x="20" y="200" font-size="14" font-family="system-ui" fill="#555">steady reps</text><text x="${reps[6][0]}" y="200" font-size="14" font-family="system-ui" fill="#c9541b">flagged</text>`;
+const svg=document.getElementById('sig'),mid=230;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let t=0;
+function draw(){
+ let d='',bands='';const seg=96;
+ for(let x=0;x<=920;x+=3){const k=(x+t)/seg,rep=Math.floor(k),ego=rep%10>6,amp=ego?80:165;
+  const y=mid-Math.abs(Math.sin(Math.PI*k))*amp*(ego?1+Math.sin(x*.3)*.16:1);d+=(d?'L':'M')+(20+x)+','+y.toFixed(1)}
+ const off=t%seg;
+ for(let rep=Math.floor(t/seg);rep<=Math.floor((920+t)/seg);rep++){if(rep%10>6){const x0=20+rep*seg-t;bands+=`<rect x="${Math.max(20,x0).toFixed(1)}" y="40" width="${(Math.min(x0+seg,940)-Math.max(20,x0)).toFixed(1)}" height="${mid-40}" fill="rgba(255,106,69,.10)"/>`}}
+ svg.innerHTML=`<defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#c8ff3d" stop-opacity=".15"/><stop offset=".85" stop-color="#c8ff3d"/></linearGradient></defs>`+bands+`<line x1="20" y1="${mid}" x2="940" y2="${mid}" stroke="rgba(255,255,255,.12)"/><path d="${d}" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+ if(!still){t+=.8;requestAnimationFrame(draw)}
+}
+draw();
 }
 </script>
 </body>

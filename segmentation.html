@@ -3,49 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cell segmentation work</title>
-<meta name="claude:search" content="A personal project write-up about outlining heart muscle cells in microscope images: a small Python segmentation prototype and a comparison of automated outlines against hand tracing. Plain single-column notes with one diagram.">
+<title>Outlining heart cells</title>
+<meta name="claude:search" content="A personal project essay about outlining heart muscle cells in microscope images: a Python segmentation prototype and a comparison of automated outlines with hand tracing. Editorial serif page with an interactive diagram that toggles hand traces and software outlines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#1a1a1a,#e6e6e6);--soft:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e3e3e3,#2e2e2e);--link:light-dark(#0b57d0,#8ab4f8)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,'Times New Roman',serif}
-main{max-width:680px;margin:0 auto;padding:48px 20px 80px}
-h1{font-size:32px;line-height:1.2;margin:0 0 6px}
-h2{font:600 19px/1.3 system-ui,-apple-system,sans-serif;margin:40px 0 8px}
-.meta{font:14px system-ui,sans-serif;color:var(--soft);margin-bottom:28px}
-a{color:var(--link)}
-ul,ol{padding-left:22px}li{margin-bottom:6px}
-figure{margin:28px 0}figure svg{width:100%;height:auto;display:block;border:1px solid var(--line)}
-figcaption{font:13.5px system-ui,sans-serif;color:var(--soft);margin-top:6px}
-hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0b0b0c);--ink:light-dark(#141414,#ededed);--soft:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e7e4dc,#232325);--card:light-dark(#fff,#121214);--acc:light-dark(#c2410c,#ff7a45);--blue:light-dark(#1d4ed8,#6b9bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.72 Newsreader,Georgia,serif;-webkit-font-smoothing:antialiased}
+.ui{font-family:Geist,-apple-system,system-ui,sans-serif}
+.mono{font:12.5px 'Geist Mono',ui-monospace,monospace;letter-spacing:.03em;color:var(--soft);text-transform:uppercase}
+a{color:inherit}
+.col{max-width:680px;margin:0 auto;padding:0 22px}
+.wide{max-width:1040px;margin:0 auto;padding:0 22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<main>
-<p class="meta"><a href="index.html">← Yusuf Zayed</a></p>
-<h1>Outlining heart cells: my prototype and what I learned testing the lab's tool</h1>
-<p class="meta">Huebsch Lab, Biomedical Engineering, WashU · June 2026 to now</p>
 
-<p>The lab grows small pieces of heart tissue from stem cells to study hypertrophic cardiomyopathy, a condition where heart muscle cells get too big. To measure the cells, you first have to outline every one of them in a microscope image. Doing that by hand takes forever, so the lab uses software. My job this summer started with tracing cells by hand so there was something to check the software against.</p>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);font-size:14px}
+.top a{text-decoration:none;color:var(--soft)}.top a:hover{color:var(--ink)}
+header{padding:88px 0 48px}
+header h1{font-weight:400;font-size:clamp(42px,6.6vw,76px);line-height:1.02;letter-spacing:-.025em;margin:18px 0 26px}
+header h1 em{color:var(--acc)}
+.dek{font-size:clamp(20px,2.2vw,24px);color:var(--soft);line-height:1.5;max-width:30em}
+.byline{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+.byline div span{display:block}
+.byline b{font-weight:500}
+</style>
+<div class="wide ui top"><a href="index.html">← Yusuf Zayed</a><span class="mono">Project 01</span></div>
+<header class="col">
+<span class="mono">Biomedical engineering · Huebsch Lab, WashU</span>
+<h1>Can software see a heart cell <em>the way I do?</em></h1>
+<p class="dek">I built a small segmentation program to learn how the lab's tool works, then spent weeks testing that tool against cells I traced by hand.</p>
+<div class="byline ui">
+<div><span class="mono">Role</span><b>Undergraduate researcher</b></div>
+<div><span class="mono">Timeline</span><b>June 2026 to now</b></div>
+<div><span class="mono">Tools</span><b>Python, hand annotation</b></div>
+</div>
+</header>
 
-<figure>
-<svg viewBox="0 0 520 300" role="img" aria-label="Sketch: the software splits the image into tiles that touch, while hand traces are rounded shapes with gaps"><rect width="520" height="300" fill="#f5f2ea"/><g id="tiles" fill="none" stroke="#2f6fd6" stroke-width="2"></g><g id="blobs" fill="none" stroke="#c9541b" stroke-width="2.5"></g></svg>
-<figcaption>Rough sketch, not real data. Orange: how I trace cells by hand. Blue: the software fills the whole image with touching tiles. Even when both are "right," they never line up pixel for pixel.</figcaption>
+<style>
+.fig{margin:0 auto 64px}
+.frame{border-radius:24px;background:#0e1116;padding:clamp(14px,2.4vw,28px);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 80px rgba(0,0,0,.18)}
+.frame svg{width:100%;height:auto;display:block;border-radius:12px}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{font:500 14px Geist,sans-serif;color:#a1a1aa;background:transparent;border:1px solid #2a2f37;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px}
+.tabs button[aria-pressed=true]{background:#f4f4f5;color:#0e1116;border-color:#f4f4f5}
+.tabs button:focus-visible{outline:2px solid #ff7a45;outline-offset:2px}
+figcaption{font:14.5px/1.55 Geist,sans-serif;color:var(--soft);max-width:680px;margin:16px auto 0;padding:0 22px}
+#tiles path,#blobs ellipse{transition:opacity .35s}
+</style>
+<figure class="wide fig">
+<div class="frame">
+<div class="tabs" role="group" aria-label="Choose which outlines to show">
+<button type="button" data-v="both" aria-pressed="true">Both</button>
+<button type="button" data-v="hand" aria-pressed="false">Hand trace</button>
+<button type="button" data-v="soft" aria-pressed="false">Software</button>
+</div>
+<svg viewBox="0 0 960 440" role="img" aria-label="Sketch comparing rounded hand-traced cell outlines with the software's touching tiles">
+<defs><radialGradient id="cell"><stop offset="0" stop-color="#3a1a22"/><stop offset="1" stop-color="#15161b"/></radialGradient>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(255,255,255,.05)"/></pattern></defs>
+<rect width="960" height="440" fill="#12151b"/><rect width="960" height="440" fill="url(#dots)"/>
+<g id="nuc"></g>
+<g id="tiles" fill="none" stroke="#6b9bff" stroke-width="2.2"></g>
+<g id="blobs" fill="none" stroke="#ff7a45" stroke-width="2.8"></g>
+</svg>
+</div>
+<figcaption>A sketch, not real data. Orange is how I trace cells by hand: rounded shapes with gaps. Blue is how the software splits the whole image into touching tiles. Even when both are right, they never match pixel for pixel.</figcaption>
 </figure>
 
-<h2>Building my own version first</h2>
+<style>
+article p{margin:0 0 26px}
+article h2{font:500 13px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:72px 0 16px}
+article h3{font-weight:400;font-size:clamp(28px,3.4vw,36px);line-height:1.15;letter-spacing:-.015em;margin:0 0 22px}
+.first::first-letter{float:left;font-size:4.2em;line-height:.85;padding:6px 10px 0 0;color:var(--acc)}
+.issues{display:grid;gap:14px;margin:30px 0 30px}
+.issue{display:grid;grid-template-columns:54px minmax(0,1fr);gap:18px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.issue .n{font:500 13px 'Geist Mono',monospace;color:var(--acc);padding-top:4px}
+.issue b{display:block;font:600 17px Geist,sans-serif;margin-bottom:4px}
+.issue p{margin:0;font-size:17.5px;color:var(--soft);line-height:1.6}
+.checks{counter-reset:c;list-style:none;padding:0;margin:28px 0;border-top:1px solid var(--line)}
+.checks li{counter-increment:c;display:grid;grid-template-columns:54px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line);font-size:18px}
+.checks li::before{content:"0" counter(c);font:500 13px 'Geist Mono',monospace;color:var(--soft);padding-top:5px}
+blockquote{margin:56px 0;padding:0;font-size:clamp(28px,3.6vw,38px);line-height:1.25;letter-spacing:-.015em;font-style:italic}
+blockquote::before{content:"";display:block;width:44px;height:2px;background:var(--acc);margin-bottom:22px}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:32px 0}
+.verdict div{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--card)}
+.verdict span{display:block;margin-bottom:10px}
+.verdict b{display:block;font:600 17px Geist,sans-serif;margin-bottom:6px}
+.verdict p{margin:0;font-size:16.5px;line-height:1.55;color:var(--soft)}
+.verdict .no span{color:var(--acc)}
+@media(max-width:720px){.verdict{grid-template-columns:1fr}}
+</style>
+<article class="col">
+<h2>The problem</h2>
+<p class="first">The lab grows small pieces of heart tissue from stem cells to study hypertrophic cardiomyopathy, a condition where heart muscle cells get too big. To measure the cells, you first have to outline every one of them in a microscope image. Doing that by hand takes forever, so the lab uses software. My job this summer started with tracing cells by hand so there was something to check the software against.</p>
+
+<h2>Part one</h2>
+<h3>Building my own version first</h3>
 <p>My mentor had me build a small segmentation program in Python so I'd understand what the lab's tool is actually doing. I'd only done a short Python course before this, so I learned as I went and used AI to help write code. His one rule was that I had to understand every line it wrote.</p>
 <p>The program finds cells, draws a box around each one, then tries to trace its outline. I scored each version against my hand traces by how many pixels overlapped. It took about seven real rewrites. Two problems kept coming back:</p>
-<ul>
-<li>Outlines spilled into the cell next door, because at low resolution the border between two touching cells is barely visible.</li>
-<li>It sometimes outlined the nucleus instead of the whole cell, because structures running from the nucleus out to the membrane look a lot like edges.</li>
-</ul>
+<div class="issues ui">
+<div class="issue"><span class="n">01</span><div><b>Spillover</b><p>Outlines leaked into the cell next door, because at low resolution the border between two touching cells is barely visible.</p></div></div>
+<div class="issue"><span class="n">02</span><div><b>The nucleus</b><p>It sometimes outlined the nucleus instead of the whole cell, because structures running from the nucleus out to the membrane look a lot like edges.</p></div></div>
+</div>
 <p>My version never got good enough to replace the lab's, and that wasn't the point. It showed me where this kind of software breaks.</p>
 
-<h2>Testing the lab's tool against my traces</h2>
+<h2>Part two</h2>
+<h3>Testing the lab's tool against my traces</h3>
 <p>Next I compared the lab's automated outlines with my hand traces on several tissue samples. I found out quickly that one overlap number doesn't tell you much, since the hand traces are rounded and the software's are tiles. So I checked it a few different ways:</p>
-<ol>
-<li>Pixel overlap (IoU and Dice scores)</li>
+<ol class="checks ui">
+<li>Pixel overlap, using IoU and Dice scores</li>
 <li>Whether each cell I traced was found at all</li>
 <li>How well each of my cells matched its closest software cell</li>
 <li>Going back to the raw microscope image to see if the extra areas the software marked were real membrane or noise</li>
@@ -53,25 +124,47 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 </ol>
 
 <h2>What I found</h2>
-<p>The software finds most of the cells, so it's fine for detecting and counting them. Where it marks more than I did, the raw image shows it's picking up real membrane. But individual cell sizes didn't agree closely enough to trust it for measuring single cells yet, and that's the number the heart research actually needs. I wrote up a few suggestions: trace more images, check every sample against its raw image, add other stains, and save each cell's outline separately so touching cells don't get merged.</p>
+<div class="verdict ui">
+<div><span class="mono">Detection</span><b>Finds the cells</b><p>Good enough for detecting and counting them.</p></div>
+<div><span class="mono">Extra regions</span><b>They're real</b><p>The raw image shows real membrane where it marks more than I did.</p></div>
+<div class="no"><span class="mono">Cell size</span><b>Not proven yet</b><p>Single cells didn't agree closely enough to trust it for sizing.</p></div>
+</div>
+<p>Cell size is the number the heart research actually needs, so that last one matters most. I wrote up a few suggestions: trace more images, check every sample against its raw image, add other stains, and save each cell's outline separately so touching cells don't get merged.</p>
 
-<h2>What I took from it</h2>
-<p>Getting code to run and knowing whether its output is right turned out to be two different jobs. AI helped a lot with the first one. The second one was mine. Right now I'm tracing sarcomeres (the striped contracting units inside the cells), and I'll be starting my own project in the lab this spring.</p>
+<blockquote>Getting code to run and knowing whether its output is right turned out to be two different jobs.</blockquote>
 
-<hr>
-<p class="meta">Lab images and results aren't included here. Written by Yusuf Zayed, CS + Economics at WashU.</p>
-</main>
+<h2>Where it goes next</h2>
+<p>AI helped a lot with the first job. The second one was mine. Right now I'm tracing sarcomeres, the striped contracting units inside the cells, and I'll be starting my own project in the lab this spring.</p>
+</article>
+
+<style>
+.end{margin:96px auto 0;border-top:1px solid var(--line);padding:32px 22px 64px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14.5px}
+.end a{text-decoration:none}
+.end a b{display:block;font:400 26px Newsreader,serif;letter-spacing:-.01em;margin-top:6px}
+.end a:hover b{color:var(--acc)}
+</style>
+<div class="wide end ui">
+<span style="color:var(--soft);max-width:26em">Lab images and results aren't included here. Written by Yusuf Zayed, CS + Economics at WashU.</span>
+<a href="lift-form-tracker.html"><span class="mono">Next project →</span><b>Lift Form Tracker</b></a>
+</div>
+
 <script>
 {
-const W=520,H=300,cols=6,rows=4,w=W/cols,h=H/rows;
+const W=960,H=440,cols=9,rows=4,w=W/cols,h=H/rows;
 const r=(i,j,k)=>((Math.sin(i*12.9898+j*78.233+k*3.1)*43758.5453)%1+1)%1;
 const P=[];for(let j=0;j<=rows;j++){P[j]=[];for(let i=0;i<=cols;i++){const e=i==0||i==cols||j==0||j==rows;P[j][i]=[i*w+(e?0:(r(i,j,1)-.5)*w*.45),j*h+(e?0:(r(i,j,2)-.5)*h*.45)]}}
-let T='',B='';
+let T='',B='',N='';
 for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const q=[P[j][i],P[j][i+1],P[j+1][i+1],P[j+1][i]];
-T+=`<path d="M${q.map(p=>p.join(',')).join('L')}Z"/>`;
-if(r(i,j,5)>.18){const cx=q.reduce((a,p)=>a+p[0],0)/4,cy=q.reduce((a,p)=>a+p[1],0)/4;
-B+=`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(w*.32+r(i,j,6)*6).toFixed(1)}" ry="${(h*.3+r(i,j,7)*6).toFixed(1)}" transform="rotate(${((r(i,j,8)-.5)*40).toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`}}
-document.getElementById('tiles').innerHTML=T;document.getElementById('blobs').innerHTML=B;
+ T+=`<path d="M${q.map(p=>p.map(v=>v.toFixed(1)).join(',')).join('L')}Z"/>`;
+ const cx=q.reduce((a,p)=>a+p[0],0)/4,cy=q.reduce((a,p)=>a+p[1],0)/4,rx=w*.33+r(i,j,6)*6,ry=h*.3+r(i,j,7)*6,rot=((r(i,j,8)-.5)*40).toFixed(0);
+ N+=`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(rx*1.05).toFixed(1)}" ry="${(ry*1.05).toFixed(1)}" fill="url(#cell)" transform="rotate(${rot} ${cx.toFixed(1)} ${cy.toFixed(1)})"/><circle cx="${(cx+(r(i,j,9)-.5)*10).toFixed(1)}" cy="${(cy+(r(i,j,10)-.5)*8).toFixed(1)}" r="7" fill="rgba(120,150,255,.25)"/>`;
+ if(r(i,j,5)>.15)B+=`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${rot} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`}
+const tiles=document.getElementById('tiles'),blobs=document.getElementById('blobs');
+document.getElementById('nuc').innerHTML=N;tiles.innerHTML=T;blobs.innerHTML=B;
+const btns=[...document.querySelectorAll('.tabs button')];
+btns.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;
+ btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ tiles.style.opacity=v==='hand'?0:1;blobs.style.opacity=v==='soft'?0:1}));
 }
 </script>
 </body>
