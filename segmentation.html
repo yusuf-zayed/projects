@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Outlining heart cells</title>
-<meta name="claude:search" content="A personal project essay about outlining heart muscle cells in microscope images: a Python segmentation prototype and a comparison of automated outlines with hand tracing. Editorial serif page with an interactive diagram that toggles hand traces and software outlines.">
+<meta name="claude:search" content="A personal project essay with a 3D beating heart that switches between normal and thickened walls, a 3D heart-in-a-dish tissue on soft or stiff posts, and the story of outlining heart muscle cells in microscope images: a Python segmentation prototype and a comparison of automated outlines with hand tracing. Editorial serif page with an interactive diagram that toggles hand traces and software outlines.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -55,24 +55,34 @@ header h1 em{color:var(--acc)}
 .tabs button:focus-visible{outline:2px solid #ff7a45;outline-offset:2px}
 figcaption{font:14.5px/1.55 Geist,sans-serif;color:var(--soft);max-width:680px;margin:16px auto 0;padding:0 22px}
 #tiles path,#blobs ellipse{transition:opacity .35s}
+.stage3d{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(70% 80% at 50% 40%,#2a0c12,#07080b 70%);box-shadow:0 40px 100px rgba(0,0,0,.25)}
+.view{height:min(72vw,600px);cursor:grab;touch-action:pan-y;display:grid;place-items:center}
+.view:active{cursor:grabbing}
+.view canvas{display:block}
+.view .fallback{color:#9a9a9a;font:15px Geist,sans-serif;padding:24px;text-align:center}
+.live3d .fallback{display:none}
+.hud{position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,2.6vw,28px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;background:linear-gradient(0deg,rgba(7,8,11,.92),rgba(7,8,11,0));pointer-events:none}
+.hud *{pointer-events:auto}
+.hud p{margin:0;max-width:34em;font:15px/1.5 Geist,sans-serif;color:#d4d4d8}
+.hud .tabs{margin:0}
+.tag{position:absolute;top:clamp(16px,2.4vw,26px);left:clamp(16px,2.6vw,28px);font:500 12.5px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#a1a1aa}
+.tag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff4d4d;margin-right:8px;animation:pulse 1.15s infinite}
+@keyframes pulse{0%,60%,100%{opacity:.25}15%{opacity:1}}
+@media(max-width:620px){.hud{position:static;background:#07080b}.view{height:86vw}}
 </style>
 <figure class="wide fig">
-<div class="frame">
-<div class="tabs" role="group" aria-label="Choose which outlines to show">
-<button type="button" data-v="both" aria-pressed="true">Both</button>
-<button type="button" data-v="hand" aria-pressed="false">Hand trace</button>
-<button type="button" data-v="soft" aria-pressed="false">Software</button>
+<div class="stage3d">
+<span class="tag"><i></i>Left ventricle · cut open · drag to turn</span>
+<div class="view" id="heart3d" aria-label="3D model of a beating left ventricle cut in half, switchable between a normal wall and a thickened wall"><p class="fallback">This 3D model needs WebGL. A normal heart wall is about 1 cm thick; in hypertrophic cardiomyopathy it is 1.5 cm or more.</p></div>
+<div class="hud">
+<div class="tabs" role="group" aria-label="Choose heart">
+<button type="button" data-heart="normal" aria-pressed="true">Normal heart</button>
+<button type="button" data-heart="hcm" aria-pressed="false">Cardiomyopathy</button>
 </div>
-<svg viewBox="0 0 960 440" role="img" aria-label="Sketch comparing rounded hand-traced cell outlines with the software's touching tiles">
-<defs><radialGradient id="cell"><stop offset="0" stop-color="#3a1a22"/><stop offset="1" stop-color="#15161b"/></radialGradient>
-<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(255,255,255,.05)"/></pattern></defs>
-<rect width="960" height="440" fill="#12151b"/><rect width="960" height="440" fill="url(#dots)"/>
-<g id="nuc"></g>
-<g id="tiles" fill="none" stroke="#6b9bff" stroke-width="2.2"></g>
-<g id="blobs" fill="none" stroke="#ff7a45" stroke-width="2.8"></g>
-</svg>
+<p id="heartRead" role="status">Normal wall: about 1 cm thick. The chamber fills and empties easily.</p>
 </div>
-<figcaption>A sketch, not real data. Orange is how I trace cells by hand: rounded shapes with gaps. Blue is how the software splits the whole image into touching tiles. Even when both are right, they never match pixel for pixel.</figcaption>
+</div>
+<figcaption>An illustrative model, not patient data. Switch to cardiomyopathy and watch the wall thicken and the chamber nearly close with each beat.</figcaption>
 </figure>
 
 <style>
@@ -99,9 +109,45 @@ blockquote::before{content:"";display:block;width:44px;height:2px;background:var
 @media(max-width:720px){.verdict{grid-template-columns:1fr}}
 </style>
 <article class="col">
-<h2>The problem</h2>
-<p class="first">The lab grows small pieces of heart tissue from stem cells to study hypertrophic cardiomyopathy, a condition where heart muscle cells get too big. To measure the cells, you first have to outline every one of them in a microscope image. Doing that by hand takes forever, so the lab uses software. My job this summer started with tracing cells by hand so there was something to check the software against.</p>
-
+<h2>Why it matters</h2>
+<p class="first">Hypertrophic cardiomyopathy is an inherited condition where the heart muscle grows too thick, and it's one of the leading causes of sudden cardiac death in young people. It comes from mutations in the genes for the heart's contracting machinery. The strange part is that some people carry those mutations and never get sick, so something has to trigger it.</p>
+<p>The lab's hypothesis is that the trigger is mechanical stress, like high blood pressure. To test it, the lab grows small pieces of heart tissue from stem cells, wrapped around two tiny flexible posts. I build those posts. Soft posts act like a normal heart. Stiff ones act like high blood pressure, making the tissue pull against a heavier load every beat.</p>
+</article>
+<figure class="wide fig" style="margin-top:8px">
+<div class="stage3d" style="background:radial-gradient(70% 80% at 50% 40%,#0f1a2c,#07080b 70%)">
+<span class="tag"><i></i>Heart in a dish · drag to turn</span>
+<div class="view" id="tissue3d" aria-label="3D model of beating engineered heart tissue wrapped around two posts, switchable between soft and stiff posts"><p class="fallback">This 3D model needs WebGL. The tissue beats around two posts; stiff posts mimic high blood pressure.</p></div>
+<div class="hud">
+<div class="tabs" role="group" aria-label="Choose post stiffness">
+<button type="button" data-post="soft" aria-pressed="true">Soft posts</button>
+<button type="button" data-post="stiff" aria-pressed="false">Stiff posts</button>
+</div>
+<p id="postRead" role="status">Soft posts, like a normal heart. The tissue bends them easily as it beats.</p>
+</div>
+</div>
+<figcaption>An illustrative model of the lab's setup, not a lab image.</figcaption>
+</figure>
+<article class="col">
+<h2>The problem I worked on</h2>
+<p>To see whether the cells in those tissues grow too big, you first have to outline every one of them in a microscope image. Doing that by hand takes forever, so the lab uses software. My job this summer started with tracing cells by hand so there was something to check the software against.</p>
+<figure class="fig" style="margin:36px -22px 40px">
+<div class="frame">
+<div class="tabs" role="group" aria-label="Choose which outlines to show">
+<button type="button" data-v="both" aria-pressed="true">Both</button>
+<button type="button" data-v="hand" aria-pressed="false">Hand trace</button>
+<button type="button" data-v="soft" aria-pressed="false">Software</button>
+</div>
+<svg viewBox="0 0 960 440" role="img" aria-label="Sketch comparing rounded hand-traced cell outlines with the software's touching tiles">
+<defs><radialGradient id="cell"><stop offset="0" stop-color="#3a1a22"/><stop offset="1" stop-color="#15161b"/></radialGradient>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(255,255,255,.05)"/></pattern></defs>
+<rect width="960" height="440" fill="#12151b"/><rect width="960" height="440" fill="url(#dots)"/>
+<g id="nuc"></g>
+<g id="tiles" fill="none" stroke="#6b9bff" stroke-width="2.2"></g>
+<g id="blobs" fill="none" stroke="#ff7a45" stroke-width="2.8"></g>
+</svg>
+</div>
+<figcaption>A sketch, not real data. Orange is how I trace cells by hand: rounded shapes with gaps. Blue is how the software splits the whole image into touching tiles. Even when both are right, they never match pixel for pixel.</figcaption>
+</figure>
 <h2>Part one</h2>
 <h3>Building my own version first</h3>
 <p>My mentor had me build a small segmentation program in Python so I'd understand what the lab's tool is actually doing. I'd only done a short Python course before this, so I learned as I went and used AI to help write code. His one rule was that I had to understand every line it wrote.</p>
@@ -167,5 +213,7 @@ btns.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;
  tiles.style.opacity=v==='hand'?0:1;blobs.style.opacity=v==='soft'?0:1}));
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="heart3d.js"></script>
 </body>
 </html>
