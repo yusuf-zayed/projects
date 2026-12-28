@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lift Form Tracker</title>
+<meta name="claude:search" content="A project explainer for an Apple Watch app in design that uses wrist motion data to flag ego lifting, when form breaks down because the weight is too heavy. It shows an illustrated rep signal, the planned detection rules, a validation plan and a roadmap. Dark gym-style page with an orange highlight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111317;--panel:#1b1e24;--ink:#eef0f3;--soft:#a5abb6;--line:#2c313a;--hot:#ff6a1f;--ok:#46c2a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,60px);margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--hot)}
+.hero p{color:var(--soft)}
+.status{display:inline-block;border:1px solid var(--hot);color:var(--hot);border-radius:30px;padding:4px 14px;font-size:14px;margin-bottom:16px}
+.plot{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.plot svg{width:100%;height:auto;display:block}
+.plot .cap{font-size:13.5px;color:var(--soft);margin-top:8px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+<div class="wrap">
+<div>
+<span class="status">In design · build starts when my Apple Watch arrives</span>
+<h1>Catch the rep where <em>form breaks</em></h1>
+<p>Ego lifting means loading more weight than you can control. Form slips, reps get shorter and faster, and wrists bend in ways that hurt over time. Lift Form Tracker will use the motion sensors already on an Apple Watch to spot those reps as they happen.</p>
+<p>Yusuf Zayed · Computer Science + Economics, Washington University in St. Louis</p>
+</div>
+<div class="plot">
+<svg id="sig" viewBox="0 0 560 300" role="img" aria-label="Illustrative wrist motion signal: six steady reps, then three reps that get shorter and more uneven, flagged in orange"></svg>
+<p class="cap">Illustration of the idea, not recorded data: steady reps, then reps that shrink and wobble as the weight wins.</p>
+</div>
+</div>
+</header>
+
+<style>
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card p{color:var(--soft);font-size:15.5px;margin:0}
+.card b{color:var(--hot)}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+</style>
+<section class="band alt">
+<div class="wrap">
+<h2>The signals it will watch</h2>
+<p>The watch records wrist acceleration and rotation many times a second. Each rep makes a wave, and an ego rep looks different from a controlled one.</p>
+<div class="grid3">
+<div class="card"><h3>Range of motion</h3><p>Each wave's height. Ego reps get <b>shorter</b> as the lifter cuts the movement.</p></div>
+<div class="card"><h3>Tempo</h3><p>Time per rep. Jerky, rushed reps or long stalls both point to too much weight.</p></div>
+<div class="card"><h3>Wrist angle</h3><p>Rotation data shows the wrist <b>bending back</b> under load, the strain behind wrist soreness.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+.flow div{border-top:4px solid var(--hot);background:var(--panel);border-radius:0 0 12px 12px;padding:16px}
+.flow b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:21px}
+.flow span{color:var(--soft);font-size:15px}
+@media(max-width:820px){.flow{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band">
+<div class="wrap">
+<h2>How the check will work</h2>
+<div class="flow">
+<div><b>1. Baseline</b><span>Your first few controlled reps set your normal range, tempo and wrist angle.</span></div>
+<div><b>2. Compare</b><span>Every later rep is measured against that baseline.</span></div>
+<div><b>3. Flag</b><span>A rep that drifts past set limits on two or more signals is marked as an ego rep.</span></div>
+<div><b>4. Tell you</b><span>A tap on the wrist mid-set, and a summary after.</span></div>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>How I'll know it works</h2>
+<p>The same way I test software in the lab: against ground truth. I'll record about 20 reps of my own, label each one by hand as controlled or ego, and count how many the app flags correctly and how many it flags by mistake. Those numbers go here when I have them. Until then, the detection limits above are a plan, not a result.</p>
+</div>
+</section>
+
+<style>
+.road{display:grid;gap:10px;max-width:760px}
+.road div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.road b{font-family:'Barlow Condensed',sans-serif;font-size:20px;color:var(--hot)}
+.road span{color:var(--soft)}
+footer{color:var(--soft);font-size:14.5px}
+</style>
+<section class="band">
+<div class="wrap">
+<h2>Roadmap</h2>
+<div class="road">
+<div><b>Now</b><span>Design the ego-lift check and the rules above.</span></div>
+<div><b>Next</b><span>Build it on Apple Watch and test it against 20 hand-labeled reps.</span></div>
+<div><b>Then</b><span>Automatic rep counting per set.</span></div>
+<div><b>Later</b><span>Support for other trackers such as Fitbit and WHOOP.</span></div>
+</div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap"><p>Lift Form Tracker is a personal project in design. No results are claimed yet.</p></div></footer>
+
+<script>
+{
+const svg=document.getElementById('sig'),W=560,H=300,mid=150;
+let d='',x=20;const reps=[];
+for(let k=0;k<9;k++){const ego=k>5,amp=ego?55-(k-6)*10:95,len=ego?44:56;reps.push([x,len,ego]);
+ for(let t=0;t<=len;t+=2){const y=mid-Math.sin(Math.PI*t/len)*amp*(ego?1+Math.sin(t*.9)*.12:1);d+=(d?'L':'M')+(x+t)+','+y.toFixed(1)}
+ x+=len+4}
+const bands=reps.filter(r=>r[2]).map(([a,l])=>`<rect x="${a-2}" y="30" width="${l+4}" height="${mid-26}" rx="6" fill="rgba(255,106,31,.14)"/>`).join('');
+svg.innerHTML=`<line x1="10" y1="${mid}" x2="${W-10}" y2="${mid}" stroke="#2c313a" stroke-width="2"/>${bands}<path d="${d}" fill="none" stroke="#46c2a0" stroke-width="3" stroke-linejoin="round"/><text x="20" y="${H-40}" fill="#a5abb6" font-size="15" font-family="Barlow">Controlled reps</text>
+<text x="${reps[6][0]}" y="${H-40}" fill="#ff6a1f" font-size="15" font-family="Barlow">Flagged: shorter, uneven</text>
+<text x="20" y="22" fill="#a5abb6" font-size="13" font-family="Barlow">wrist motion</text>`;
+}
+</script>
+</body>
+</html>
